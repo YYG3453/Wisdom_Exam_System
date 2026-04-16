@@ -1,0 +1,19 @@
+﻿server:
+  port: 8092
+spring:
+  application:
+    name: message-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        enabled: ${NACOS_ENABLED:false}
+rocketmq:
+  # RocketMQ 5.x Proxy 模式示例；未部署时可注释掉 starter 或设置 spring.autoconfigure.exclude
+  name-server: ${ROCKETMQ_NAMESRV:127.0.0.1:9876}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

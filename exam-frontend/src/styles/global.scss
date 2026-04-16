@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  --we-bg-deep: #070b12;
+  --we-bg-mid: #0c1220;
+  --we-surface: rgba(18, 26, 42, 0.72);
+  --we-glass-border: rgba(255, 255, 255, 0.08);
+  --we-text: #e8edf7;
+  --we-muted: #94a3b8;
+  --we-accent: #5eead4;
+  --we-accent-2: #a78bfa;
+  --we-gold: #fbbf24;
+  --we-danger: #fb7185;
+  --we-radius-lg: 22px;
+  --we-radius-md: 14px;
+  --we-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 800px at 10% 10%, rgba(94, 234, 212, 0.12), transparent 55%),
+    radial-gradient(900px 600px at 90% 20%, rgba(167, 139, 250, 0.14), transparent 50%),
+    radial-gradient(700px 500px at 50% 100%, rgba(251, 191, 36, 0.08), transparent 45%),
+    var(--we-bg-deep);
+  color: var(--we-text);
+  letter-spacing: 0.01em;
+}
+
+.we-display {
+  font-family: 'Fraunces', 'DM Sans', serif;
+  letter-spacing: -0.02em;
+}
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--we-glass-border);
+  box-shadow: var(--we-shadow);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-radius: var(--we-radius-lg);
+}
+
+.noise {
+  position: relative;
+}
+.noise::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  border-radius: inherit;
+}

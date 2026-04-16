@@ -1,0 +1,6 @@
+**/target/
+.idea/
+*.iml
+.DS_Store
+exam-frontend/node_modules/
+exam-frontend/dist/

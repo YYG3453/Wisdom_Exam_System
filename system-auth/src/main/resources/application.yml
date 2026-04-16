@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: system-auth
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        enabled: ${NACOS_ENABLED:false}
+
+exam:
+  jwt:
+    secret: wisdom-exam-platform-jwt-secret-key-change-me-32bytes-min
+    access-ttl-millis: 7200000
+    refresh-ttl-millis: 604800000
+  services:
+    # 本地直连 user-service；接入 Nacos 后可置空使用服务名负载均衡
+    user-base-url: ${USER_SERVICE_URL:http://localhost:8083}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

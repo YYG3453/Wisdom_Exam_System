@@ -1,0 +1,25 @@
+﻿server:
+  port: 8096
+
+spring:
+  application:
+    name: exam-core
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        enabled: ${NACOS_ENABLED:false}
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+rocketmq:
+  name-server: ${ROCKETMQ_NAMESRV:127.0.0.1:9876}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
